@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "schedule": {
+    "enabled": true,
+    "outageStart": "09:00",
+    "outageEnd": "11:00",
+    "desiredShutdown": "08:55",
+    "powerOn": "11:15",
+    "daysOfWeek": "MTWRFSU",
+    "macosWarningLeadMinutes": 10,
+    "preStopMinutes": 15
+  },
+  "vpn": {
+    "enabled": true,
+    "serviceName": "MyVPN",
+    "fallbackAppPath": "/Applications/MyVPN.app",
+    "networkWaitTimeoutSeconds": 60,
+    "vpnWaitTimeoutSeconds": 90,
+    "settleDelaySeconds": 3,
+    "retryIntervalSeconds": 5,
+    "fallbackLaunchAfterSeconds": 8,
+    "timeoutBehavior": "openAppsAnyway"
+  },
+  "startupApps": [
+    {
+      "id": "example-editor",
+      "name": "Example Editor",
+      "bundlePath": "/Applications/Example Editor.app",
+      "enabled": true,
+      "launchHidden": false
+    },
+    {
+      "id": "example-agent",
+      "name": "Example Agent",
+      "bundlePath": "/Applications/Example Agent.app",
+      "enabled": true,
+      "launchHidden": true
+    }
+  ],
+  "aiPrompt": {
+    "template": "## OutageGuard — scheduled power outage\n\nTimezone: {{TIMEZONE}}\nOutage window: {{OUTAGE_START}}–{{OUTAGE_END}}\nStop risky work {{PRE_STOP_MINUTES}} minutes before the shutdown warning.\nShutdown warning: {{SHUTDOWN_WARNING}}\nActual shutdown: {{SHUTDOWN_AT}}\nPower-on: {{POWER_ON_AT}}\nVPN after boot: {{VPN_NAME}}\n\n### Before the outage\n- Stop writes that can corrupt state: installs, migrations, in-progress commits, and large saves.\n- Write a short WIP checkpoint: branch, failing tests, next command, and running servers.\n- Do not leave modal dialogs or unsaved editors open.\n\n### After power returns\n- Run `date` and read the WIP checkpoint before editing.\n- Restart only the dev processes you need.\n- If the network or VPN is not ready, wait and retry.\n",
+    "syncTargets": [
+      "~/.claude/CLAUDE.md"
+    ]
+  },
+  "general": {
+    "language": "system",
+    "interAppLaunchDelaySeconds": 2
+  }
+}
