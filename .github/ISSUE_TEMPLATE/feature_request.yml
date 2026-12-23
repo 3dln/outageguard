@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement for OutageGuard
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OutageGuard is macOS-first today. Windows and Linux ports are tracked in
+        [docs/roadmap.md](https://github.com/3dln/outageguard/blob/main/docs/roadmap.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Power schedule
+        - VPN-first startup
+        - Startup apps
+        - AI pause/resume prompts
+        - Readiness / Doctor
+        - Localization
+        - Packaging
+        - Windows port
+        - Linux port
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What pain does this solve during scheduled outages or VPN-first boots?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and the roadmap
+          required: true
+        - label: This request does not include secrets or personal data
+          required: true

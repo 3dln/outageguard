@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  macos:
+    name: macOS build and test
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: apps/macos
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+      - name: Check shell scripts
+        working-directory: .
+        run: |
+          bash -n apps/macos/scripts/package-app.sh
+          bash -n apps/macos/scripts/validate.sh
+
+      - name: Validate JSON
+        working-directory: .
+        run: |
+          python3 -m json.tool config.example.json > /dev/null
+          python3 -m json.tool apps/macos/config.example.json > /dev/null
+
+      - name: Validate shared config with the package
+        run: swift run OutageGuard --validate-config ../../config.example.json

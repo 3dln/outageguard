@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Xcode / SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+Packages/
+Package.resolved
+
+# App packaging
+apps/macos/dist/
+*.app
+*.dmg
+
+# Local config and logs (never commit real machine state)
+config.json
+*.log
+startup.log
+
+# Secrets and credentials — never commit these
+*.pem
+*.p12
+*.key
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
